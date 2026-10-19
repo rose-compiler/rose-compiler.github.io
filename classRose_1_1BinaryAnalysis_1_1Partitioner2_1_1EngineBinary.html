@@ -21,7 +21,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ROSE<span id="projectnumber">&#160;2.19.0</span>
+   <div id="projectname">ROSE<span id="projectnumber">&#160;2.20.0</span>
    </div>
   </td>
  </tr>
@@ -74,6 +74,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
@@ -88,7 +89,7 @@ $(function() {
 <p>This engine provides an <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#aef732dc81b83ece242126488f91f1961">instance</a> static member function that instantiates an engine of this type on the heap and returns a shared-ownership pointer to the instance. Refer to the base class, <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html">Partitioner2::Engine</a>, to learn how to instantiate engines from factories.</p>
 <p>This engine uses a hybrid approach combining linear and recursvie diassembly. Linear disassembly progresses by starting at some low address in the specimen address space, disassembling one instruction, and then moving on to the next (fallthrough) address and repeating. This approach is quite good at disassembling everything (especially for fixed length instructions) but makes no attempt to organize instructions according to flow of control. On the other hand, recursive disassembly uses a work list containing known instruction addresses, disassembles an instruction from the worklist, determines its control flow successors, and adds those addresses to the work list. As a side effect, it produces a control flow graph. ROSE's hybrid approach uses linear disassembly to find starting points using heuristics such as common compiler function prologues and epilogues, references from symbol tables of various types, and other available data. Once starting points are known, ROSE uses recursive disassembly to follow the control flow. Various kinds of analysis and heuristics are used to control the finer points of recursive disassembly. Part of the trick to a successful and accurate disassembly of what is essentially equivalent to the halting problem, depends on finding the right balance between the pure recursive approach and the heuristics and analyses. This balance is often different for each kind of specimens. </p>
 
-<p class="definition">Definition at line <a class="el" href="EngineBinary_8h_source.html#l00048">48</a> of file <a class="el" href="EngineBinary_8h_source.html">EngineBinary.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="EngineBinary_8h_source.html#l00050">50</a> of file <a class="el" href="EngineBinary_8h_source.html">EngineBinary.h</a>.</p>
 </div>
 <p><code>#include &lt;<a class="el" href="EngineBinary_8h_source.html">Rose/BinaryAnalysis/Partitioner2/EngineBinary.h</a>&gt;</code></p>
 <div class="dynheader">
@@ -139,12 +140,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a55935a1a8f329095d67e2db3297885e5" id="r_a55935a1a8f329095d67e2db3297885e5"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a55935a1a8f329095d67e2db3297885e5">createPartitionerFromAst</a> (<a class="el" href="classSgAsmInterpretation.html">SgAsmInterpretation</a> *)</td></tr>
 <tr class="memdesc:a55935a1a8f329095d67e2db3297885e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a partitioner from an <a class="el" href="namespaceRose_1_1AST.html" title="Collection of functionalities performing global operations on the AST.">AST</a>.  <br /></td></tr>
 <tr class="separator:a55935a1a8f329095d67e2db3297885e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3064f6579ce755107d3068e8722ebbf8" id="r_a3064f6579ce755107d3068e8722ebbf8"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a3064f6579ce755107d3068e8722ebbf8">partitionCilSections</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;)</td></tr>
-<tr class="memdesc:a3064f6579ce755107d3068e8722ebbf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partition any sections containing CIL code.  <br /></td></tr>
-<tr class="separator:a3064f6579ce755107d3068e8722ebbf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48ef7d9536ffe5b7c31343143bb10696" id="r_a48ef7d9536ffe5b7c31343143bb10696"><td class="memItemLeft" align="right" valign="top">virtual std::tuple&lt; bool, std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a48ef7d9536ffe5b7c31343143bb10696">partitionCilSections</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;)</td></tr>
+<tr class="memdesc:a48ef7d9536ffe5b7c31343143bb10696"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partition any sections containing CIL code.  <br /></td></tr>
+<tr class="separator:a48ef7d9536ffe5b7c31343143bb10696"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac920b49b4a35e607662ebe79ef38b684" id="r_ac920b49b4a35e607662ebe79ef38b684"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#ac920b49b4a35e607662ebe79ef38b684">hasCilCodeSection</a> ()</td></tr>
 <tr class="memdesc:ac920b49b4a35e607662ebe79ef38b684"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine whether the interpretation header contains a CIL code section.  <br /></td></tr>
 <tr class="separator:ac920b49b4a35e607662ebe79ef38b684"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae46f062b02b583f4312e7bc467636b08" id="r_ae46f062b02b583f4312e7bc467636b08"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#ae46f062b02b583f4312e7bc467636b08">cilMethodRvaToVa</a> (<a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a>) const</td></tr>
+<tr class="memdesc:ae46f062b02b583f4312e7bc467636b08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a CIL method RVA to a virtual address.  <br /></td></tr>
+<tr class="separator:ae46f062b02b583f4312e7bc467636b08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2e876ed36976751fe3352fae0f75266" id="r_ad2e876ed36976751fe3352fae0f75266"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#ad2e876ed36976751fe3352fae0f75266">cilMethodRvasToVas</a> (const std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt; &amp;) const</td></tr>
+<tr class="memdesc:ad2e876ed36976751fe3352fae0f75266"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert and validate CIL method RVAs to virtual addresses.  <br /></td></tr>
+<tr class="separator:ad2e876ed36976751fe3352fae0f75266"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a743bb8de70898a560d3c5631352eb2d7" id="r_a743bb8de70898a560d3c5631352eb2d7"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a80531f2b8cbb5250b1a0813b4abb3584">FunctionPtr</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a743bb8de70898a560d3c5631352eb2d7">makeEntryFunctions</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;, <a class="el" href="classSgAsmInterpretation.html">SgAsmInterpretation</a> *)</td></tr>
 <tr class="memdesc:a743bb8de70898a560d3c5631352eb2d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make functions at specimen entry addresses.  <br /></td></tr>
 <tr class="separator:a743bb8de70898a560d3c5631352eb2d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -169,6 +176,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:adeb680e19e39d059a6d5962f0afb2c46" id="r_adeb680e19e39d059a6d5962f0afb2c46"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a80531f2b8cbb5250b1a0813b4abb3584">FunctionPtr</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#adeb680e19e39d059a6d5962f0afb2c46">makeUserFunctions</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;, const std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt; &amp;)</td></tr>
 <tr class="memdesc:adeb680e19e39d059a6d5962f0afb2c46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make a function at each specified address.  <br /></td></tr>
 <tr class="separator:adeb680e19e39d059a6d5962f0afb2c46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88feccacee07026f21c71f008e70e4a7" id="r_a88feccacee07026f21c71f008e70e4a7"><td class="memItemLeft" align="right" valign="top"><a id="a88feccacee07026f21c71f008e70e4a7" name="a88feccacee07026f21c71f008e70e4a7"></a>
+virtual std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a80531f2b8cbb5250b1a0813b4abb3584">FunctionPtr</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>makeCilNativeFunctions</b> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;, const std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt; &amp;)</td></tr>
+<tr class="memdesc:a88feccacee07026f21c71f008e70e4a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make functions at native MethodDef addresses discovered from CIL metadata. <br /></td></tr>
+<tr class="separator:a88feccacee07026f21c71f008e70e4a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afdc17bce5e5b25955cbe4ba4cf29a11e" id="r_afdc17bce5e5b25955cbe4ba4cf29a11e"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#afdc17bce5e5b25955cbe4ba4cf29a11e">discoverBasicBlocks</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;)</td></tr>
 <tr class="memdesc:afdc17bce5e5b25955cbe4ba4cf29a11e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discover as many basic blocks as possible.  <br /></td></tr>
 <tr class="separator:afdc17bce5e5b25955cbe4ba4cf29a11e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -259,6 +270,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a13c022b0552489718bcaaffe1350dd17" id="r_a13c022b0552489718bcaaffe1350dd17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a13c022b0552489718bcaaffe1350dd17">createPartitioner</a> () override</td></tr>
 <tr class="memdesc:a13c022b0552489718bcaaffe1350dd17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create partitioner.  <br /></td></tr>
 <tr class="separator:a13c022b0552489718bcaaffe1350dd17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8be5a9a34786f6e654910041aacddcc" id="r_ae8be5a9a34786f6e654910041aacddcc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#ae8be5a9a34786f6e654910041aacddcc">runPartitioner</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;) override</td></tr>
+<tr class="memdesc:ae8be5a9a34786f6e654910041aacddcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partitions instructions into basic blocks and functions.  <br /></td></tr>
+<tr class="separator:ae8be5a9a34786f6e654910041aacddcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f74c7c2b996ee09e82f4046368121d0" id="r_a6f74c7c2b996ee09e82f4046368121d0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a6f74c7c2b996ee09e82f4046368121d0">runPartitionerInit</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;) override</td></tr>
 <tr class="memdesc:a6f74c7c2b996ee09e82f4046368121d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds interesting things to work on initially.  <br /></td></tr>
 <tr class="separator:a6f74c7c2b996ee09e82f4046368121d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -376,9 +390,6 @@ virtual <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html
 <tr class="memitem:a0922cec9d5f1f67e5efa9cd5ce965b47 inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine" id="r_a0922cec9d5f1f67e5efa9cd5ce965b47"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#a0922cec9d5f1f67e5efa9cd5ce965b47">createBarePartitioner</a> ()</td></tr>
 <tr class="memdesc:a0922cec9d5f1f67e5efa9cd5ce965b47 inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a bare partitioner.  <br /></td></tr>
 <tr class="separator:a0922cec9d5f1f67e5efa9cd5ce965b47 inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aed87fa166db4263d0c3efe1b2eb2dead inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine" id="r_aed87fa166db4263d0c3efe1b2eb2dead"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#aed87fa166db4263d0c3efe1b2eb2dead">runPartitioner</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;)</td></tr>
-<tr class="memdesc:aed87fa166db4263d0c3efe1b2eb2dead inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partitions instructions into basic blocks and functions.  <br /></td></tr>
-<tr class="separator:aed87fa166db4263d0c3efe1b2eb2dead inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adc9300f21efb63affa59ff7aa1cbeb48 inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine" id="r_adc9300f21efb63affa59ff7aa1cbeb48"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#adc9300f21efb63affa59ff7aa1cbeb48">labelAddresses</a> (const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;, const <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Configuration.html">Configuration</a> &amp;)</td></tr>
 <tr class="memdesc:adc9300f21efb63affa59ff7aa1cbeb48 inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="mdescLeft">&#160;</td><td class="mdescRight">Label addresses.  <br /></td></tr>
 <tr class="separator:adc9300f21efb63affa59ff7aa1cbeb48 inherit pub_methods_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -617,6 +628,8 @@ Additional Inherited Members</h2></td></tr>
 <tr class="separator:aa28bf02ef954950d3f170fd01f203e33 inherit pro_attribs_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0ac3d3fd8b3993fa5ad00ce505e7fdab inherit pro_attribs_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine" id="r_a0ac3d3fd8b3993fa5ad00ce505e7fdab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics_1_1BaseSemantics.html#aae5e1a00d709df3fc68381fdd5383db9">InstructionSemantics::BaseSemantics::StatePtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#a0ac3d3fd8b3993fa5ad00ce505e7fdab">state_</a></td></tr>
 <tr class="separator:a0ac3d3fd8b3993fa5ad00ce505e7fdab inherit pro_attribs_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49b78a6087c3a5f3dd29ac02844244c5 inherit pro_attribs_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine" id="r_a49b78a6087c3a5f3dd29ac02844244c5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classRose_1_1BinaryAnalysis_1_1ByteCode_1_1Container.html#a1dfc8a50e1532b0fae5afb83a2ac220f">ByteCode::Container::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#a49b78a6087c3a5f3dd29ac02844244c5">container_</a></td></tr>
+<tr class="separator:a49b78a6087c3a5f3dd29ac02844244c5 inherit pro_attribs_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a933360cb6d87364342af42d34cd4c066 inherit pro_attribs_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine" id="r_a933360cb6d87364342af42d34cd4c066"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classRose_1_1BinaryAnalysis_1_1ByteCode_1_1ClassRepository.html#adcb4ea17722aee3964c01f1a72ce2094">ByteCode::ClassRepository::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#a933360cb6d87364342af42d34cd4c066">classes_</a></td></tr>
 <tr class="separator:a933360cb6d87364342af42d34cd4c066 inherit pro_attribs_classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -635,7 +648,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Shared ownership pointer. </p>
 
-<p class="definition">Definition at line <a class="el" href="EngineBinary_8h_source.html#l00054">54</a> of file <a class="el" href="EngineBinary_8h_source.html">EngineBinary.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="EngineBinary_8h_source.html#l00056">56</a> of file <a class="el" href="EngineBinary_8h_source.html">EngineBinary.h</a>.</p>
 
 </div>
 </div>
@@ -1041,8 +1054,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a3064f6579ce755107d3068e8722ebbf8" name="a3064f6579ce755107d3068e8722ebbf8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3064f6579ce755107d3068e8722ebbf8">&#9670;&#160;</a></span>partitionCilSections()</h2>
+<a id="a48ef7d9536ffe5b7c31343143bb10696" name="a48ef7d9536ffe5b7c31343143bb10696"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48ef7d9536ffe5b7c31343143bb10696">&#9670;&#160;</a></span>partitionCilSections()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1051,7 +1064,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual bool Rose::BinaryAnalysis::Partitioner2::EngineBinary::partitionCilSections </td>
+          <td class="memname">virtual std::tuple&lt; bool, std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt; &gt; Rose::BinaryAnalysis::Partitioner2::EngineBinary::partitionCilSections </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -1067,7 +1080,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Partition any sections containing CIL code. </p>
 <p>Decodes and partitions any sections of type <a class="el" href="classSgAsmCliHeader.html" title="CIL Managed Code section.">SgAsmCliHeader</a>. These sections contain CIL byte code.</p>
-<p>Returns true if a section containing CIL code was found, false otherwise. </p>
+<p>Returns a tuple whose first member is true if a section containing CIL code was found, false otherwise. The second member contains the RVAs of all native functions referred to by the CIL method metadata. </p>
 
 </div>
 </div>
@@ -1088,6 +1101,64 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Determine whether the interpretation header contains a CIL code section. </p>
 <p>When the interpretation has a header with a section named "CLR Runtime Header", it contains CIL code. This predicate returns true for such interpretations. </p>
+
+</div>
+</div>
+<a id="ae46f062b02b583f4312e7bc467636b08" name="ae46f062b02b583f4312e7bc467636b08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae46f062b02b583f4312e7bc467636b08">&#9670;&#160;</a></span>cilMethodRvaToVa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> Rose::BinaryAnalysis::Partitioner2::EngineBinary::cilMethodRvaToVa </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert a CIL method RVA to a virtual address. </p>
+<p>Uses the same interpretation header model as entry-point RVA conversion, preferring a mapped executable address when one is available. </p>
+
+</div>
+</div>
+<a id="ad2e876ed36976751fe3352fae0f75266" name="ad2e876ed36976751fe3352fae0f75266"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2e876ed36976751fe3352fae0f75266">&#9670;&#160;</a></span>cilMethodRvasToVas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt; Rose::BinaryAnalysis::Partitioner2::EngineBinary::cilMethodRvasToVas </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Address</a> &gt; &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert and validate CIL method RVAs to virtual addresses. </p>
+<p>Unmapped RVAs are skipped. Non-executable mappings are retained, but diagnosed, so callers can still see the native MethodDef start in the secondary partitioner. </p>
 
 </div>
 </div>
@@ -2495,7 +2566,7 @@ Additional Inherited Members</h2></td></tr>
 <li>Create a partitioner by calling <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a13c022b0552489718bcaaffe1350dd17">createPartitioner</a>.</li>
 </ul>
 <ul>
-<li>Run the partitioner by calling <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#aed87fa166db4263d0c3efe1b2eb2dead">runPartitioner</a>.</li>
+<li>Run the partitioner by calling <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#ae8be5a9a34786f6e654910041aacddcc">runPartitioner</a>.</li>
 </ul>
 <p>Returns the partitioner that was used and which contains the results.</p>
 <p>If an <code>std::runtime_exception</code> occurs and the <a class="el" href="structRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineSettings.html#ad1af66373bc6ddeff5ce696f311710b4">EngineSettings::exitOnError</a> property is set, then the exception is caught, its text is emitted to the partitioner's fatal error stream, and <code>exit(1)</code> is invoked. </p>
@@ -2693,6 +2764,37 @@ Additional Inherited Members</h2></td></tr>
 <p>This is the method usually called to create a new partitioner. </p>
 
 <p>Implements <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#aa12a693635a6ec60ec512263070f6c01">Rose::BinaryAnalysis::Partitioner2::Engine</a>.</p>
+
+</div>
+</div>
+<a id="ae8be5a9a34786f6e654910041aacddcc" name="ae8be5a9a34786f6e654910041aacddcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8be5a9a34786f6e654910041aacddcc">&#9670;&#160;</a></span>runPartitioner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Rose::BinaryAnalysis::Partitioner2::EngineBinary::runPartitioner </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceRose_1_1BinaryAnalysis_1_1Partitioner2.html#a30252e56f3ed8c058c29b65be2f92b83">PartitionerPtr</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Partitions instructions into basic blocks and functions. </p>
+<p>This method is a wrapper around a number of lower-level partitioning steps that uses the specified interpretation to instantiate functions and then uses the specified partitioner to discover basic blocks and use the CFG to assign basic blocks to functions. It is often overridden by subclasses. </p>
+
+<p>Reimplemented from <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#aed87fa166db4263d0c3efe1b2eb2dead">Rose::BinaryAnalysis::Partitioner2::Engine</a>.</p>
 
 </div>
 </div>
@@ -3035,7 +3137,7 @@ Additional Inherited Members</h2></td></tr>
 <li>Create a partitioner by calling <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#a13c022b0552489718bcaaffe1350dd17">createPartitioner</a>.</li>
 </ul>
 <ul>
-<li>Run the partitioner by calling <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Engine.html#aed87fa166db4263d0c3efe1b2eb2dead">runPartitioner</a>.</li>
+<li>Run the partitioner by calling <a class="el" href="classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineBinary.html#ae8be5a9a34786f6e654910041aacddcc">runPartitioner</a>.</li>
 </ul>
 <p>Returns the partitioner that was used and which contains the results.</p>
 <p>If an <code>std::runtime_exception</code> occurs and the <a class="el" href="structRose_1_1BinaryAnalysis_1_1Partitioner2_1_1EngineSettings.html#ad1af66373bc6ddeff5ce696f311710b4">EngineSettings::exitOnError</a> property is set, then the exception is caught, its text is emitted to the partitioner's fatal error stream, and <code>exit(1)</code> is invoked. </p>
@@ -3088,7 +3190,7 @@ Additional Inherited Members</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Oct 12 2026 04:53:47 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+Generated on Mon Oct 19 2026 06:54:37 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>
