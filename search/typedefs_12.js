@@ -11,7 +11,9 @@ var searchData=
   ['transcoderptr_8',['TranscoderPtr',['../namespaceRose_1_1BinaryAnalysis_1_1InstructionSemantics_1_1LlvmSemantics.html#ae6c7898bbac3a273d5bf75feb79b05f0',1,'Rose::BinaryAnalysis::InstructionSemantics::LlvmSemantics']]],
   ['transferfunction_9',['TransferFunction',['../classRose_1_1BinaryAnalysis_1_1DataFlow_1_1Engine.html#adfd66493910d61db4e2c8e15a226b613',1,'Rose::BinaryAnalysis::DataFlow::Engine']]],
   ['traversalevent_10',['TraversalEvent',['../classSawyer_1_1Tree_1_1Vertex.html#a9c05e1a69aedf9b673c79821b715b2bc',1,'Sawyer::Tree::Vertex']]],
-  ['typeflags_11',['TypeFlags',['../classSgAsmCilTypeDef.html#a3c95f442e5fc9a886f3d31d8dd6b8cb2',1,'SgAsmCilTypeDef']]],
-  ['typepredicateconstptr_12',['TypePredicateConstPtr',['../namespaceRose_1_1BinaryAnalysis_1_1CallingConvention.html#abeee506b5a4fe0e7e1a6419b487352b3',1,'Rose::BinaryAnalysis::CallingConvention']]],
-  ['typepredicateptr_13',['TypePredicatePtr',['../namespaceRose_1_1BinaryAnalysis_1_1CallingConvention.html#a0bf9acf320e3a5c8b872febb817fe200',1,'Rose::BinaryAnalysis::CallingConvention']]]
+  ['type_11',['type',['../structRose_1_1Common_1_1Analysis_1_1KeyType.html#a70a041eca399d3c806a6ad28a505818c',1,'Rose::Common::Analysis::KeyType']]],
+  ['typeflags_12',['TypeFlags',['../classSgAsmCilTypeDef.html#a3c95f442e5fc9a886f3d31d8dd6b8cb2',1,'SgAsmCilTypeDef']]],
+  ['typeinfopointerbase_13',['TypeInfoPointerBase',['../namespaceRose_1_1Source_1_1Analysis.html#a092d8a67958d0769fdc63ddad3badb99',1,'Rose::Source::Analysis']]],
+  ['typepredicateconstptr_14',['TypePredicateConstPtr',['../namespaceRose_1_1BinaryAnalysis_1_1CallingConvention.html#abeee506b5a4fe0e7e1a6419b487352b3',1,'Rose::BinaryAnalysis::CallingConvention']]],
+  ['typepredicateptr_15',['TypePredicatePtr',['../namespaceRose_1_1BinaryAnalysis_1_1CallingConvention.html#a0bf9acf320e3a5c8b872febb817fe200',1,'Rose::BinaryAnalysis::CallingConvention']]]
 ];
