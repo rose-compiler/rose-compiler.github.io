@@ -21,7 +21,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ROSE<span id="projectnumber">&#160;2.21.0</span>
+   <div id="projectname">ROSE<span id="projectnumber">&#160;2.22.0</span>
    </div>
   </td>
  </tr>
@@ -82,8 +82,18 @@ $(function() {
 <div class="contents">
 <a name="details" id="details"></a><h2 class="groupheader">Description</h2>
 <div class="textblock"><p>Stores override metadata for one virtual function. </p>
-
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00126">126</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<div class="fragment"><div class="line"><span class="keyword">interface </span>IFoo { <span class="keywordtype">void</span> F(); }</div>
+<div class="line"><span class="keyword">class </span>Base : IFoo {</div>
+<div class="line">  <span class="keyword">public</span> <span class="keyword">virtual</span> <span class="keywordtype">void</span> F() {}              <span class="comment">// virtual newslot</span></div>
+<div class="line">  <span class="keyword">public</span> <span class="keyword">virtual</span> <span class="keywordtype">void</span> G() {}</div>
+<div class="line">}</div>
+<div class="line"><span class="keyword">class </span>Derived : Base {</div>
+<div class="line">  <span class="keyword">public</span> <span class="keyword">new</span> <span class="keyword">virtual</span> <span class="keywordtype">void</span> G() {}          <span class="comment">// newslot: hides, does not override Base.G</span></div>
+<div class="line">  <span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">override</span> <span class="keywordtype">void</span> F() {}      <span class="comment">// final: no further overriders</span></div>
+<div class="line">  <span class="keywordtype">void</span> IFoo.F() {}                        <span class="comment">// explicit: overrides IFoo.F via MethodImpl</span></div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00193">193</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 </div>
 <p><code>#include &lt;<a class="el" href="ClassHierarchyAnalysis_8h_source.html">Rose/Common/Analysis/ClassHierarchyAnalysis.h</a>&gt;</code></p>
 <div class="dynheader">
@@ -144,6 +154,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab53cdbb254141de591cb3b7123023da9" id="r_ab53cdbb254141de591cb3b7123023da9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structRose_1_1Common_1_1Analysis_1_1VirtualFunctionDesc.html#ab53cdbb254141de591cb3b7123023da9">isPureVirtual</a> () const</td></tr>
 <tr class="memdesc:ab53cdbb254141de591cb3b7123023da9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when the represented function is pure virtual or abstract.  <br /></td></tr>
 <tr class="separator:ab53cdbb254141de591cb3b7123023da9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3457b71d3948981915b17397fff0315f" id="r_a3457b71d3948981915b17397fff0315f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structRose_1_1Common_1_1Analysis_1_1VirtualFunctionDesc.html#a3457b71d3948981915b17397fff0315f">isFinal</a> () const</td></tr>
+<tr class="memdesc:a3457b71d3948981915b17397fff0315f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when the represented function cannot be overridden.  <br /></td></tr>
+<tr class="separator:a3457b71d3948981915b17397fff0315f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab0360e225a153d5571e407a347355e1" id="r_aab0360e225a153d5571e407a347355e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structRose_1_1Common_1_1Analysis_1_1VirtualFunctionDesc.html#aab0360e225a153d5571e407a347355e1">isFinal</a> (bool val)</td></tr>
+<tr class="memdesc:aab0360e225a153d5571e407a347355e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records whether the represented function cannot be overridden.  <br /></td></tr>
+<tr class="separator:aab0360e225a153d5571e407a347355e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr><td colspan="2"><div class="groupHeader"></div></td></tr>
 <tr class="memitem:abc40c80a4fbbf6ff1950846b1618f6ef" id="r_abc40c80a4fbbf6ff1950846b1618f6ef"><td class="memItemLeft" align="right" valign="top">const OverrideContainer &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structRose_1_1Common_1_1Analysis_1_1VirtualFunctionDesc.html#abc40c80a4fbbf6ff1950846b1618f6ef">overriders</a> () const</td></tr>
 <tr class="memdesc:abc40c80a4fbbf6ff1950846b1618f6ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns a (const) reference to all functions that are overriding this function  <br /></td></tr>
@@ -174,7 +190,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Base tuple type used for storage. </p>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00130">130</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00197">197</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -290,7 +306,7 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00159">159</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00226">226</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -391,7 +407,7 @@ Public Member Functions</h2></td></tr>
 <p>returns a the class where this function is declared </p>
 <dl class="section return"><dt>Returns</dt><dd>class key for the declaring class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00165">165</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00232">232</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -421,7 +437,73 @@ Public Member Functions</h2></td></tr>
 <p>Returns true when the represented function is pure virtual or abstract. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if this virtual function is pure virtual or abstract. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00169">169</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00236">236</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+
+</div>
+</div>
+<a id="a3457b71d3948981915b17397fff0315f" name="a3457b71d3948981915b17397fff0315f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3457b71d3948981915b17397fff0315f">&#9670;&#160;</a></span>isFinal() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Rose::Common::Analysis::VirtualFunctionDesc::isFinal </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns true when the represented function cannot be overridden. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the bridge reported this function as final. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00240">240</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+
+</div>
+</div>
+<a id="aab0360e225a153d5571e407a347355e1" name="aab0360e225a153d5571e407a347355e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab0360e225a153d5571e407a347355e1">&#9670;&#160;</a></span>isFinal() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Rose::Common::Analysis::VirtualFunctionDesc::isFinal </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>val</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Records whether the represented function cannot be overridden. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">val</td><td>true if the function is final. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00244">244</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -451,7 +533,7 @@ Public Member Functions</h2></td></tr>
 <p>returns a (const) reference to all functions that are overriding this function </p>
 <dl class="section return"><dt>Returns</dt><dd>mutable or const container of overriding functions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00174">174</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00249">249</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -481,7 +563,7 @@ Public Member Functions</h2></td></tr>
 <p>returns a (const) reference to all functions that are overriding this function </p>
 <dl class="section return"><dt>Returns</dt><dd>mutable or const container of overriding functions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00175">175</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00250">250</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -511,7 +593,7 @@ Public Member Functions</h2></td></tr>
 <p>returns a (const) reference to all functions that this function overrides </p>
 <dl class="section return"><dt>Returns</dt><dd>mutable or const container of overridden functions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00182">182</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00257">257</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -541,7 +623,7 @@ Public Member Functions</h2></td></tr>
 <p>returns a (const) reference to all functions that this function overrides </p>
 <dl class="section return"><dt>Returns</dt><dd>mutable or const container of overridden functions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00183">183</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ClassHierarchyAnalysis_8h_source.html#l00258">258</a> of file <a class="el" href="ClassHierarchyAnalysis_8h_source.html">ClassHierarchyAnalysis.h</a>.</p>
 
 </div>
 </div>
@@ -551,7 +633,7 @@ Public Member Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Nov 2 2026 21:55:01 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+Generated on Mon Nov 9 2026 12:19:11 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>
