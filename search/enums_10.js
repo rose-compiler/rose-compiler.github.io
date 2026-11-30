@@ -1,8 +1,12 @@
 var searchData=
 [
-  ['reason_0',['reason',['../classRose_1_1BinaryAnalysis_1_1Reachability.html#a57920b72f86df51e71a1aa7a9d3b1b72',1,'Rose::BinaryAnalysis::Reachability::Reason'],['../structRose_1_1Source_1_1AST_1_1Defects_1_1defect__t_3_01Kind_1_1integrity__edges_01_4.html#aae5e9a765ab457108510ffb4e7406ae6',1,'Rose::Source::AST::Defects::defect_t&lt; Kind::integrity_edges &gt;::Reason'],['../classSgAsmBlock.html#a94a08ed03be6bcd089f1106a0aa7e48c',1,'SgAsmBlock::Reason']]],
-  ['referencekind_1',['ReferenceKind',['../classSgAsmCilMetadataHeap.html#a0dd443feb2b675fb8ca38ee86a013b0d',1,'SgAsmCilMetadataHeap']]],
-  ['relativepositiontype_2',['RelativePositionType',['../classPreprocessingInfo.html#ae538689c20a5660f89683f0647692fc1',1,'PreprocessingInfo']]],
-  ['reloctype_3',['reloctype',['../classRose_1_1BinaryAnalysis_1_1CodeInserter.html#ad20b82d2d88881de074a41808872b103',1,'Rose::BinaryAnalysis::CodeInserter::RelocType'],['../classSgAsmElfRelocEntry.html#a4648c21744e3d354aa20cd31e63c6b82',1,'SgAsmElfRelocEntry::RelocType']]],
-  ['riscoperator_4',['RiscOperator',['../classSgAsmRiscOperation.html#ae6dce1ea7800411cd1a91eda2d77dfab',1,'SgAsmRiscOperation']]]
+  ['template_5fargument_5fenum_0',['template_argument_enum',['../classSgTemplateArgument.html#aa943226f9e76f62afcdd3279f26838c0',1,'SgTemplateArgument']]],
+  ['template_5finstantiation_5fenum_1',['template_instantiation_enum',['../classSgProject.html#a6cd48c6a18e0a8c67406cb49336a1b60',1,'SgProject']]],
+  ['template_5fparameter_5fenum_2',['template_parameter_enum',['../classSgTemplateParameter.html#a91225183bf24b750e59b08614fc7d641',1,'SgTemplateParameter']]],
+  ['template_5fspecialization_5fenum_3',['template_specialization_enum',['../classSgDeclarationStatement.html#a37033bc2847659b036ac7104d23b07d1',1,'SgDeclarationStatement']]],
+  ['template_5ftype_5fenum_4',['template_type_enum',['../classSgTemplateDeclaration.html#a9547a6a00dae9d058d15c77557b3423d',1,'SgTemplateDeclaration']]],
+  ['theme_5',['Theme',['../namespaceRose_1_1Color.html#aa703a014809ec6aa4722a425913ef452',1,'Rose::Color']]],
+  ['traversalevent_6',['traversalevent',['../namespaceSawyer_1_1Container_1_1Algorithm.html#a4a563d6bb47e082bbe1e40bcc59e1f59',1,'Sawyer::Container::Algorithm::TraversalEvent'],['../namespaceSawyer_1_1Tree.html#af53536c0a2ff7cbcb82651e2faf6991f',1,'Sawyer::Tree::TraversalEvent']]],
+  ['type_7',['type',['../classRosebud_1_1Ast_1_1CppStack.html#a3c1f507a806130b42af1cc9a8dcb87b4',1,'Rosebud::Ast::CppStack::Type'],['../classReachingDef.html#ab6acd065ba6eb4fce66dd7f15e039633',1,'ReachingDef::Type'],['../classssa__unfiltered__cfg_1_1ReachingDef.html#a3ca052803c58383e48eb84b615f4117a',1,'ssa_unfiltered_cfg::ReachingDef::Type']]],
+  ['type_5fmodifier_5fenum_8',['type_modifier_enum',['../classSgTypeModifier.html#a16269be2fc3fe608998847fa80a30c43',1,'SgTypeModifier']]]
 ];

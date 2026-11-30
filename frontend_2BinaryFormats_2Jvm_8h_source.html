@@ -21,7 +21,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ROSE<span id="projectnumber">&#160;2.23.0</span>
+   <div id="projectname">ROSE<span id="projectnumber">&#160;2.24.0</span>
    </div>
   </td>
  </tr>
@@ -90,9 +90,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span>Jvm {</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keywordtype">size_t</span> read_bytes(<span class="keyword">const</span> <a class="code hl_class" href="classSgAsmJvmConstantPool.html">SgAsmJvmConstantPool</a>* pool, <span class="keywordtype">char</span>* &amp;bytes, T &amp;length)</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keywordtype">size_t</span> read_bytes(<span class="keyword">const</span> SgAsmJvmConstantPool* pool, <span class="keywordtype">char</span>* &amp;bytes, T &amp;length)</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  <a class="code hl_class" href="classSgAsmGenericHeader.html">SgAsmGenericHeader</a>* header{pool-&gt;<a class="code hl_function" href="classSgAsmGenericSection.html#a41fd0b3db5f472537907fcb2acfd5d8f">get_header</a>()};</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  SgAsmGenericHeader* header{pool-&gt;get_header()};</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <a class="code hl_typedef" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Rose::BinaryAnalysis::Address</a> offset{header-&gt;get_offset()};</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="comment">/* read length of the array */</span></div>
@@ -101,7 +101,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="comment">//throw FormatError(&quot;Error reading JVM bytes array length&quot;);</span></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    ROSE_ASSERT(<span class="keyword">false</span> &amp;&amp; <span class="stringliteral">&quot;Error reading JVM bytes array length&quot;</span>);</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  }</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  length = <a class="code hl_function" href="namespaceRose_1_1BinaryAnalysis_1_1ByteOrder.html#a9b72d4013aaf466458a9542526f353a8">Rose::BinaryAnalysis::ByteOrder::beToHost</a>(length);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  length = Rose::BinaryAnalysis::ByteOrder::beToHost(length);</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  offset += count;</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  header-&gt;set_offset(offset);</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
@@ -121,9 +121,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">size_t</span> read_value(<span class="keyword">const</span> <a class="code hl_class" href="classSgAsmJvmConstantPool.html">SgAsmJvmConstantPool</a>* pool, T &amp;value, <span class="keywordtype">bool</span> advanceOffset=<span class="keyword">true</span>)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">size_t</span> read_value(<span class="keyword">const</span> SgAsmJvmConstantPool* pool, T &amp;value, <span class="keywordtype">bool</span> advanceOffset=<span class="keyword">true</span>)</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>{</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <a class="code hl_class" href="classSgAsmGenericHeader.html">SgAsmGenericHeader</a>* header{pool-&gt;<a class="code hl_function" href="classSgAsmGenericSection.html#a41fd0b3db5f472537907fcb2acfd5d8f">get_header</a>()};</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  SgAsmGenericHeader* header{pool-&gt;get_header()};</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <a class="code hl_typedef" href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Rose::BinaryAnalysis::Address</a> offset{header-&gt;get_offset()};</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keywordtype">size_t</span> count = header-&gt;readContent(offset, &amp;value, <span class="keyword">sizeof</span>(T));</div>
@@ -131,7 +131,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="comment">//throw FormatError(&quot;Error reading JVM value&quot;);</span></div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    ROSE_ASSERT(<span class="keyword">false</span> &amp;&amp; <span class="stringliteral">&quot;Error reading JVM value&quot;</span>);</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  }</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  value = <a class="code hl_function" href="namespaceRose_1_1BinaryAnalysis_1_1ByteOrder.html#a9b72d4013aaf466458a9542526f353a8">Rose::BinaryAnalysis::ByteOrder::beToHost</a>(value);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  value = Rose::BinaryAnalysis::ByteOrder::beToHost(value);</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keywordflow">if</span> (advanceOffset) header-&gt;set_offset(offset + count);</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="keywordflow">return</span> count;</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
@@ -139,7 +139,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keywordtype">void</span> writeValue(std::ostream&amp; os, T value)</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>{</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <a class="code hl_function" href="namespaceRose_1_1BinaryAnalysis_1_1ByteOrder.html#a67bbe4b9c7645737bfb09a0c907e4e4c">Rose::BinaryAnalysis::ByteOrder::hostToBe</a>(value, &amp;value);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  Rose::BinaryAnalysis::ByteOrder::hostToBe(value, &amp;value);</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  os.write(<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(&amp;value), <span class="keyword">sizeof</span> value);</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>}</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
@@ -147,16 +147,11 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aclassSgAsmGenericHeader_html"><div class="ttname"><a href="classSgAsmGenericHeader.html">SgAsmGenericHeader</a></div><div class="ttdoc">Base class for container file headers.</div><div class="ttdef"><b>Definition</b> <a href="binaryInstruction_8C_source.html#l29703">binaryInstruction.C:29703</a></div></div>
-<div class="ttc" id="aclassSgAsmGenericSection_html_a41fd0b3db5f472537907fcb2acfd5d8f"><div class="ttname"><a href="classSgAsmGenericSection.html#a41fd0b3db5f472537907fcb2acfd5d8f">SgAsmGenericSection::get_header</a></div><div class="ttdeci">SgAsmGenericHeader *const &amp; get_header() const</div><div class="ttdoc">Property: File header that owns this section.</div></div>
-<div class="ttc" id="aclassSgAsmJvmConstantPool_html"><div class="ttname"><a href="classSgAsmJvmConstantPool.html">SgAsmJvmConstantPool</a></div><div class="ttdoc">Represents an JVM constant pool.</div><div class="ttdef"><b>Definition</b> <a href="binaryInstruction_8C_source.html#l13456">binaryInstruction.C:13456</a></div></div>
-<div class="ttc" id="anamespaceRose_1_1BinaryAnalysis_1_1ByteOrder_html_a67bbe4b9c7645737bfb09a0c907e4e4c"><div class="ttname"><a href="namespaceRose_1_1BinaryAnalysis_1_1ByteOrder.html#a67bbe4b9c7645737bfb09a0c907e4e4c">Rose::BinaryAnalysis::ByteOrder::hostToBe</a></div><div class="ttdeci">void hostToBe(const Source &amp;src, Destination *dst, typename std::enable_if&lt; std::is_integral&lt; Source &gt;::value &amp;&amp;std::is_integral&lt; Destination &gt;::value &gt;::type *=nullptr)</div><div class="ttdoc">Convert host order to big-endian.</div><div class="ttdef"><b>Definition</b> <a href="ByteOrder_8h_source.html#l00093">ByteOrder.h:93</a></div></div>
-<div class="ttc" id="anamespaceRose_1_1BinaryAnalysis_1_1ByteOrder_html_a9b72d4013aaf466458a9542526f353a8"><div class="ttname"><a href="namespaceRose_1_1BinaryAnalysis_1_1ByteOrder.html#a9b72d4013aaf466458a9542526f353a8">Rose::BinaryAnalysis::ByteOrder::beToHost</a></div><div class="ttdeci">std::enable_if&lt; std::is_integral&lt; T &gt;::value, T &gt;::type beToHost(const T &amp;x)</div><div class="ttdoc">Convert a big-endian integer to host order.</div><div class="ttdef"><b>Definition</b> <a href="ByteOrder_8h_source.html#l00051">ByteOrder.h:51</a></div></div>
 <div class="ttc" id="anamespaceRose_1_1BinaryAnalysis_html_a96dea8c577b1f630cffa84eee5cb03db"><div class="ttname"><a href="namespaceRose_1_1BinaryAnalysis.html#a96dea8c577b1f630cffa84eee5cb03db">Rose::BinaryAnalysis::Address</a></div><div class="ttdeci">std::uint64_t Address</div><div class="ttdoc">Address.</div><div class="ttdef"><b>Definition</b> <a href="Address_8h_source.html#l00011">Address.h:11</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Nov 16 2026 09:29:27 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+Generated on Mon Nov 30 2026 18:19:44 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>

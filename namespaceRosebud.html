@@ -21,7 +21,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ROSE<span id="projectnumber">&#160;2.23.0</span>
+   <div id="projectname">ROSE<span id="projectnumber">&#160;2.24.0</span>
    </div>
   </td>
  </tr>
@@ -91,7 +91,7 @@ Input Language</h1>
 <p>The various code-generation backends have slightly different rules for what they support. The documentation below indicates which backends support which input language features when support is not universal. The "yaml" backend supports everything since it simply emits the AST as a YAML document.</p>
 <h2><a class="anchor" id="rosebud_language_file"></a>
 Input files</h2>
-<p>Each AST vertex class definition appears in its own header file. The header file name reflects the name of the class, and the directory path [reflects the namespace containing the class (<a class="el" href="namespaceSawyer.html" title="Sawyer support library.">Sawyer</a>)] [is chosen based on the set of <code>rosebud</code> command-line options that are needed (ROSETTA)]. These files are typically named with a ".h" extension so that IDEs and code editors can recognize them as C++ without any special configuration. For instance, the [Rose::Sarif::Log class is defined in "src/AstNodes/Rose/Sarif/Log.h"] [<code><a class="el" href="classSgAsmGenericSection.html" title="Contiguous region of a file.">SgAsmGenericSection</a></code> class is defined in "src/AstNodes/BinaryAnalysis" (ROSETTA)].</p>
+<p>Each AST vertex class definition appears in its own header file. The header file name reflects the name of the class, and the directory path [reflects the namespace containing the class (<a class="el" href="namespaceSawyer.html" title="Sawyer support library.">Sawyer</a>)] [is chosen based on the set of <code>rosebud</code> command-line options that are needed (ROSETTA)]. These files are typically named with a ".h" extension so that IDEs and code editors can recognize them as C++ without any special configuration. For instance, the [Rose::Sarif::Log class is defined in "src/AstNodes/Rose/Sarif/Log.h"] [<code>SgAsmGenericSection</code> class is defined in "src/AstNodes/BinaryAnalysis" (ROSETTA)].</p>
 <ul>
 <li><b>Include-once:</b> The header file should not include any C preprocessor compile-once mechanism, since this will be generated automatically.</li>
 </ul>
@@ -136,7 +136,7 @@ Class definition</h2>
 <li>The <code>Rosebud::suppress</code> attribute prevents the backend from generating any code at all for this class. This is useful when <a class="el" href="namespaceRosebud.html" title="Rosebud is a tool to generate abstract syntax trees.">Rosebud</a> needs to know the class definition in order to generate code for subclasses, but should not generate the base class.</li>
 </ul>
 <ul>
-<li>[The <code>Rosebud::tag</code> attribute takes a single argument which is a symbol to use as the ROSETTA-generated type tag when it needs to be different than the automatically generated tag. The auto-generated take is the type name without the leading "Sg" and with a "Tag" suffix. For instance, the tag for the class <code><a class="el" href="classSgAsmInstruction.html" title="Base class for machine instructions.">SgAsmInstruction</a></code> would default to <code>AsmInstructionTag</code>. (ROSETTA)]</li>
+<li>[The <code>Rosebud::tag</code> attribute takes a single argument which is a symbol to use as the ROSETTA-generated type tag when it needs to be different than the automatically generated tag. The auto-generated take is the type name without the leading "Sg" and with a "Tag" suffix. For instance, the tag for the class <code>SgAsmInstruction</code> would default to <code>AsmInstructionTag</code>. (ROSETTA)]</li>
 </ul>
 <h2><a class="anchor" id="rosebud_language_properties"></a>
 Property members</h2>
@@ -247,7 +247,7 @@ Features of the ROSETTA backend</h2>
 <div class="line">    <span class="keyword">auto</span> call = <span class="keyword">new</span> SgFunctionCall;</div>
 <div class="line">    call-&gt;set_name(name);</div>
 <div class="line">    <span class="keywordflow">if</span> (name)</div>
-<div class="line">        name-&gt;set_parent(call);</div>
+<div class="line">        <a class="code hl_function" href="namespaceSawyer_1_1Attribute.html#aae888f7e272916196cb47287a02de225">name</a>-&gt;set_parent(call);</div>
 <div class="line">    <span class="keyword">auto</span> argList = <span class="keyword">new</span> SgArgumentList;</div>
 <div class="line">    call-&gt;set_arguments(argList);</div>
 <div class="line">    argList-&gt;set_parent(call);</div>
@@ -260,6 +260,7 @@ Features of the ROSETTA backend</h2>
 <div class="line">    <span class="keywordflow">return</span> call;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassSgName_html"><div class="ttname"><a href="classSgName.html">SgName</a></div><div class="ttdoc">This class represents strings within the IR nodes.</div><div class="ttdef"><b>Definition</b> <a href="Cxx__Grammar_8h_source.html#l20585">Cxx_Grammar.h:20586</a></div></div>
+<div class="ttc" id="anamespaceSawyer_1_1Attribute_html_aae888f7e272916196cb47287a02de225"><div class="ttname"><a href="namespaceSawyer_1_1Attribute.html#aae888f7e272916196cb47287a02de225">Sawyer::Attribute::name</a></div><div class="ttdeci">const std::string &amp; name(Id)</div><div class="ttdoc">Returns the name for an attribute ID.</div></div>
 </div><!-- fragment --><p>Since ROSETTA uses raw pointers, it is up to the user to know when an object is no longer part of any tree and no longer pointed to by anything else in ROSE. Sometimes an analysis will cache its results, and thus have pointers into the AST. The best practice with ROSETTA-generated code is to never free any AST vertex.</p>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (<span class="keyword">auto</span> child = parent-&gt;get_child()) {</div>
 <div class="line">    parent-&gt;set_child(<span class="keyword">nullptr</span>);</div>
@@ -1746,7 +1747,7 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>nErrors</b></td></t
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Nov 16 2026 09:32:10 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+Generated on Mon Nov 30 2026 18:21:58 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>

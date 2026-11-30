@@ -12,15 +12,9 @@ var searchData=
   ['hashermaker_9',['HasherMaker',['../classRose_1_1Combinatorics_1_1Hasher_1_1HasherMaker.html',1,'Rose::Combinatorics::Hasher']]],
   ['hashersha256builtin_10',['HasherSha256Builtin',['../classRose_1_1Combinatorics_1_1HasherSha256Builtin.html',1,'Rose::Combinatorics']]],
   ['hashmap_11',['HashMap',['../classSawyer_1_1Container_1_1HashMap.html',1,'Sawyer::Container']]],
-  ['hashmap_3c_20address_2c_20controlflowgraph_3a_3avertexiterator_20_3e_12',['HashMap&lt; Address, ControlFlowGraph::VertexIterator &gt;',['../classSawyer_1_1Container_1_1HashMap.html',1,'Sawyer::Container']]],
-  ['hashmap_3c_20address_2c_20sgasminstruction_20_2a_20_3e_13',['HashMap&lt; Address, SgAsmInstruction * &gt;',['../classSawyer_1_1Container_1_1HashMap.html',1,'Sawyer::Container']]],
-  ['headerfilereport_14',['HeaderFileReport',['../classHeaderFileReport.html',1,'']]],
-  ['headingargs_15',['HeadingArgs',['../structRose_1_1BinaryAnalysis_1_1AsmFunctionIndex_1_1OutputCallback_1_1HeadingArgs.html',1,'Rose::BinaryAnalysis::AsmFunctionIndex::OutputCallback']]],
-  ['hexdumper_16',['HexDumper',['../classRose_1_1BinaryAnalysis_1_1Partitioner2_1_1Modules_1_1HexDumper.html',1,'Rose::BinaryAnalysis::Partitioner2::Modules']]],
-  ['hexdumpformat_17',['HexdumpFormat',['../structRose_1_1BinaryAnalysis_1_1HexdumpFormat.html',1,'Rose::BinaryAnalysis']]],
-  ['hierarchykey_18',['HierarchyKey',['../structRosebud_1_1HierarchyKey.html',1,'Rosebud']]],
-  ['hightolow_19',['HighToLow',['../structSawyer_1_1Container_1_1BitVectorSupport_1_1HighToLow.html',1,'Sawyer::Container::BitVectorSupport']]],
-  ['highwater_20',['HighWater',['../classSawyer_1_1Message_1_1HighWater.html',1,'Sawyer::Message']]],
-  ['hotpatch_21',['HotPatch',['../classRose_1_1BinaryAnalysis_1_1HotPatch.html',1,'Rose::BinaryAnalysis']]],
-  ['hsv_22',['HSV',['../classRose_1_1Color_1_1HSV.html',1,'Rose::Color']]]
+  ['headerfilereport_12',['HeaderFileReport',['../classHeaderFileReport.html',1,'']]],
+  ['hierarchykey_13',['HierarchyKey',['../structRosebud_1_1HierarchyKey.html',1,'Rosebud']]],
+  ['hightolow_14',['HighToLow',['../structSawyer_1_1Container_1_1BitVectorSupport_1_1HighToLow.html',1,'Sawyer::Container::BitVectorSupport']]],
+  ['highwater_15',['HighWater',['../classSawyer_1_1Message_1_1HighWater.html',1,'Sawyer::Message']]],
+  ['hsv_16',['HSV',['../classRose_1_1Color_1_1HSV.html',1,'Rose::Color']]]
 ];

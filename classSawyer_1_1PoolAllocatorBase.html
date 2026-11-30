@@ -21,7 +21,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ROSE<span id="projectnumber">&#160;2.23.0</span>
+   <div id="projectname">ROSE<span id="projectnumber">&#160;2.24.0</span>
    </div>
   </td>
  </tr>
@@ -89,7 +89,7 @@ class Sawyer::PoolAllocatorBase&lt; smallestCell, sizeDelta, nPools, chunkSize, 
 <ul>
 <li><code>smallestCell</code> is the size in bytes of the smallest cells. An "cell" is a small unit of storage and may be larger than what is requested when allocating memory for an object. The value must be at least as large as a pointer. Memory requests that are smaller than a cell lead to internal fragmentation. </li>
 <li><code>sizeDelta</code> is the difference in size in bytes between the cells of two neighboring pools. The value must be positive. When looking for a pool that will satisfy an allocation request, the allocator chooses the pool having the smallest cells that are at least as large as the request. </li>
-<li><code>nPools</code> is the total number of pools, each having a different size of cells. If pools are numbered zero through <em>n</em> then the size of cells is <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\|cell_i\| = \|cell_0\| + i \Delta$" src="form_1.png"/></picture> </li>
+<li><code>nPools</code> is the total number of pools, each having a different size of cells. If pools are numbered zero through <em>n</em> then the size of cells is <picture><source srcset="form_0_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\|cell_i\| = \|cell_0\| + i \Delta$" src="form_0.png"/></picture> </li>
 <li><code>chunkSize</code> is the size of each chunk in bytes. Chunks are the unit of allocation requested from the runtime. All chunks in the allocator are the same size regardless of the cell size, and this may lead to external fragmentation&mdash;extra space at the end of a chunk that is not large enough for a complete cell. The chunk size should be large in relation to the largest cell size (that's the whole point of pool allocation). </li>
 <li><code>Sync</code> is the syncrhonization mechanism and can be either <a class="el" href="structSawyer_1_1SingleThreadedTag.html">Sawyer::SingleThreadedTag</a> or <a class="el" href="structSawyer_1_1MultiThreadedTag.html">Sawyer::MultiThreadedTag</a>. A single-threaded pool requires synchronization in the caller in order to prevent concurrent calls to the allocator, but a multi-threaded pool performs the synchronization internally. Single-threaded pools are somewhat faster.</li>
 </ul>
@@ -103,21 +103,21 @@ class Sawyer::PoolAllocatorBase&lt; smallestCell, sizeDelta, nPools, chunkSize, 
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:af0d77fca2096954263384b31c287ad13" id="r_af0d77fca2096954263384b31c287ad13"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>SMALLEST_CELL</b> = smallestCell
+<tr class="memitem:aad847f07f8e93a3517f0b010350afa2c" id="r_aad847f07f8e93a3517f0b010350afa2c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>SMALLEST_CELL</b> = smallestCell
  }</td></tr>
-<tr class="separator:af0d77fca2096954263384b31c287ad13"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2d3b87ce944d46edad9251300c2ec2dc" id="r_a2d3b87ce944d46edad9251300c2ec2dc"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>SIZE_DELTA</b> = sizeDelta
+<tr class="separator:aad847f07f8e93a3517f0b010350afa2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a331d23f0a9d8a558eaf2af5b6b344650" id="r_a331d23f0a9d8a558eaf2af5b6b344650"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>SIZE_DELTA</b> = sizeDelta
  }</td></tr>
-<tr class="separator:a2d3b87ce944d46edad9251300c2ec2dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a806bf0059d87b6385e4f6a5f3fe1932c" id="r_a806bf0059d87b6385e4f6a5f3fe1932c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>N_POOLS</b> = nPools
+<tr class="separator:a331d23f0a9d8a558eaf2af5b6b344650"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ca7b1523f9cd818bf09d09335e44881" id="r_a7ca7b1523f9cd818bf09d09335e44881"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>N_POOLS</b> = nPools
  }</td></tr>
-<tr class="separator:a806bf0059d87b6385e4f6a5f3fe1932c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af22452f97ed12427b67f47723fbb0f80" id="r_af22452f97ed12427b67f47723fbb0f80"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>CHUNK_SIZE</b> = chunkSize
+<tr class="separator:a7ca7b1523f9cd818bf09d09335e44881"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e029997765c2291c730f46ab1df284c" id="r_a3e029997765c2291c730f46ab1df284c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>CHUNK_SIZE</b> = chunkSize
  }</td></tr>
-<tr class="separator:af22452f97ed12427b67f47723fbb0f80"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a94b40ff115224112c578a521b5e11973" id="r_a94b40ff115224112c578a521b5e11973"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>N_FREE_LISTS</b> = 32
+<tr class="separator:a3e029997765c2291c730f46ab1df284c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66c5f0708ec8c3eb36a26bfd9bdce9b9" id="r_a66c5f0708ec8c3eb36a26bfd9bdce9b9"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <b>N_FREE_LISTS</b> = 32
  }</td></tr>
-<tr class="separator:a94b40ff115224112c578a521b5e11973"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="separator:a66c5f0708ec8c3eb36a26bfd9bdce9b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -162,8 +162,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="separator:a0b8744ccd7238c7d617a08c49a017e3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Enumeration Documentation</h2>
-<a id="af0d77fca2096954263384b31c287ad13" name="af0d77fca2096954263384b31c287ad13"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af0d77fca2096954263384b31c287ad13">&#9670;&#160;</a></span>anonymous enum</h2>
+<a id="aad847f07f8e93a3517f0b010350afa2c" name="aad847f07f8e93a3517f0b010350afa2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad847f07f8e93a3517f0b010350afa2c">&#9670;&#160;</a></span>anonymous enum</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -180,8 +180,8 @@ template&lt;size_t smallestCell, size_t sizeDelta, size_t nPools, size_t chunkSi
 
 </div>
 </div>
-<a id="a2d3b87ce944d46edad9251300c2ec2dc" name="a2d3b87ce944d46edad9251300c2ec2dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2d3b87ce944d46edad9251300c2ec2dc">&#9670;&#160;</a></span>anonymous enum</h2>
+<a id="a331d23f0a9d8a558eaf2af5b6b344650" name="a331d23f0a9d8a558eaf2af5b6b344650"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331d23f0a9d8a558eaf2af5b6b344650">&#9670;&#160;</a></span>anonymous enum</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -198,8 +198,8 @@ template&lt;size_t smallestCell, size_t sizeDelta, size_t nPools, size_t chunkSi
 
 </div>
 </div>
-<a id="a806bf0059d87b6385e4f6a5f3fe1932c" name="a806bf0059d87b6385e4f6a5f3fe1932c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a806bf0059d87b6385e4f6a5f3fe1932c">&#9670;&#160;</a></span>anonymous enum</h2>
+<a id="a7ca7b1523f9cd818bf09d09335e44881" name="a7ca7b1523f9cd818bf09d09335e44881"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ca7b1523f9cd818bf09d09335e44881">&#9670;&#160;</a></span>anonymous enum</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -216,8 +216,8 @@ template&lt;size_t smallestCell, size_t sizeDelta, size_t nPools, size_t chunkSi
 
 </div>
 </div>
-<a id="af22452f97ed12427b67f47723fbb0f80" name="af22452f97ed12427b67f47723fbb0f80"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af22452f97ed12427b67f47723fbb0f80">&#9670;&#160;</a></span>anonymous enum</h2>
+<a id="a3e029997765c2291c730f46ab1df284c" name="a3e029997765c2291c730f46ab1df284c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e029997765c2291c730f46ab1df284c">&#9670;&#160;</a></span>anonymous enum</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -234,8 +234,8 @@ template&lt;size_t smallestCell, size_t sizeDelta, size_t nPools, size_t chunkSi
 
 </div>
 </div>
-<a id="a94b40ff115224112c578a521b5e11973" name="a94b40ff115224112c578a521b5e11973"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a94b40ff115224112c578a521b5e11973">&#9670;&#160;</a></span>anonymous enum</h2>
+<a id="a66c5f0708ec8c3eb36a26bfd9bdce9b9" name="a66c5f0708ec8c3eb36a26bfd9bdce9b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66c5f0708ec8c3eb36a26bfd9bdce9b9">&#9670;&#160;</a></span>anonymous enum</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -703,7 +703,7 @@ template&lt;size_t smallestCell, size_t sizeDelta, size_t nPools, size_t chunkSi
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Nov 16 2026 09:32:10 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+Generated on Mon Nov 30 2026 18:22:00 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>

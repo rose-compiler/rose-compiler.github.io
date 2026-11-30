@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['jovial_5fstructure_5fmodifier_5fenum_0',['jovial_structure_modifier_enum',['../classSgStructureModifier.html#abc56c906599a45bb35946459346c8a1c',1,'SgStructureModifier']]]
+  ['kind_0',['kind',['../namespaceRose_1_1Sarif.html#aa5aef89fa84d5e0cab18ec3c54069879',1,'Rose::Sarif::Kind'],['../namespaceRose_1_1Source_1_1AST_1_1Defects.html#a68539e5406f454d1676a29aff9763ea9',1,'Rose::Source::AST::Defects::Kind']]]
 ];
