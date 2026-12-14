@@ -29,13 +29,11 @@ var searchData=
   ['eqstr_5finteger_5fpair_26',['eqstr_integer_pair',['../structrose__hash_1_1eqstr__integer__pair.html',1,'rose_hash']]],
   ['eqstr_5fstring_27',['eqstr_string',['../structrose__hash_1_1eqstr__string.html',1,'rose_hash']]],
   ['equalto_28',['EqualTo',['../structSawyer_1_1Container_1_1BitVectorSupport_1_1EqualTo.html',1,'Sawyer::Container::BitVectorSupport']]],
-  ['error_29',['error',['../classSawyer_1_1Document_1_1Markup_1_1Error.html',1,'Sawyer::Document::Markup::Error'],['../classSawyer_1_1Error.html',1,'Sawyer::Error&lt; E &gt;']]],
+  ['error_29',['error',['../classSawyer_1_1Error.html',1,'Sawyer::Error&lt; E &gt;'],['../classSawyer_1_1Document_1_1Markup_1_1Error.html',1,'Sawyer::Document::Markup::Error']]],
   ['error_3c_20char_5bn_5d_3e_30',['Error&lt; char[N]&gt;',['../classSawyer_1_1Error_3_01char_0fN_0e_4.html',1,'Sawyer']]],
   ['errorlocation_31',['ErrorLocation',['../classSawyer_1_1Document_1_1Markup_1_1ErrorLocation.html',1,'Sawyer::Document::Markup']]],
   ['eval_32',['Eval',['../classSawyer_1_1Document_1_1Markup_1_1Eval.html',1,'Sawyer::Document::Markup']]],
   ['exception_33',['exception',['../classRose_1_1Combinatorics_1_1Hasher_1_1Exception.html',1,'Rose::Combinatorics::Hasher::Exception'],['../classRose_1_1Exception.html',1,'Rose::Exception'],['../classRose_1_1Sarif_1_1Exception.html',1,'Rose::Sarif::Exception'],['../classSawyer_1_1Tree_1_1Vertex_1_1Exception.html',1,'Sawyer::Tree::Vertex&lt; B &gt;::Exception'],['../classSawyer_1_1Yaml_1_1Exception.html',1,'Sawyer::Yaml::Exception']]],
   ['excursionguard_34',['ExcursionGuard',['../classSawyer_1_1CommandLine_1_1ExcursionGuard.html',1,'Sawyer::CommandLine']]],
-  ['exprleaf_35',['exprLeaf',['../classIntArithLogical_1_1exprLeaf.html',1,'IntArithLogical']]],
-  ['exprleafornode_36',['exprLeafOrNode',['../classIntArithLogical_1_1exprLeafOrNode.html',1,'IntArithLogical']]],
-  ['extractfunctionarguments_37',['ExtractFunctionArguments',['../classExtractFunctionArguments.html',1,'']]]
+  ['extractfunctionarguments_35',['ExtractFunctionArguments',['../classExtractFunctionArguments.html',1,'']]]
 ];

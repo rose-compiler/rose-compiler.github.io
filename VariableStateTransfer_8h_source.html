@@ -21,7 +21,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ROSE<span id="projectnumber">&#160;2.24.0</span>
+   <div id="projectname">ROSE<span id="projectnumber">&#160;2.25.0</span>
    </div>
   </td>
  </tr>
@@ -94,8 +94,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> LatticeType&gt;</div>
-<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classVariableStateTransfer.html">   14</a></span><span class="keyword">class </span><a class="code hl_class" href="classVariableStateTransfer.html">VariableStateTransfer</a> : <span class="keyword">public</span> <a class="code hl_class" href="classIntraDFTransferVisitor.html">IntraDFTransferVisitor</a></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">class </span>VariableStateTransfer : <span class="keyword">public</span> IntraDFTransferVisitor</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">protected</span>:</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keywordtype">bool</span> modified;</div>
@@ -103,17 +102,16 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> debugLevel;</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <a class="code hl_class" href="classFiniteVarsExprsProductLattice.html">FiniteVarsExprsProductLattice</a>* prodLat;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  FiniteVarsExprsProductLattice* prodLat;</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  LatticeType *getLattice(<span class="keyword">const</span> <a class="code hl_class" href="classSgExpression.html">SgExpression</a> *sgn) {</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">return</span> sgn ? getLattice(SgExpr2Var(sgn)) : NULL;</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  }</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  LatticeType *getLattice(<a class="code hl_class" href="classvarID.html">varID</a> var) {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  LatticeType *getLattice(varID var) {</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">return</span> <span class="keyword">dynamic_cast&lt;</span>LatticeType *<span class="keyword">&gt;</span>(prodLat-&gt;getVarLattice(var));</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  }</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">   32</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">getLattices</a>(<span class="keyword">const</span> <a class="code hl_class" href="classSgBinaryOp.html">SgBinaryOp</a> *sgn, LatticeType* &amp;arg1Lat, LatticeType* &amp;arg2Lat, LatticeType* &amp;resLat) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keywordtype">bool</span> getLattices(<span class="keyword">const</span> <a class="code hl_class" href="classSgBinaryOp.html">SgBinaryOp</a> *sgn, LatticeType* &amp;arg1Lat, LatticeType* &amp;arg2Lat, LatticeType* &amp;resLat) {</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    arg1Lat = getLattice(sgn-&gt;<a class="code hl_function" href="classSgBinaryOp.html#a3a03a075df58529734995c5f80028cea">get_lhs_operand</a>());</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    arg2Lat = getLattice(sgn-&gt;<a class="code hl_function" href="classSgBinaryOp.html#ac6e90413f790ccb3005c396de9daa335">get_rhs_operand</a>());</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    resLat = getLattice(sgn);</div>
@@ -126,9 +124,8 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> (arg1Lat &amp;&amp; arg2Lat &amp;&amp; resLat);</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  }</div>
-</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">getLattices</a>(<span class="keyword">const</span> <a class="code hl_class" href="classSgUnaryOp.html">SgUnaryOp</a> *sgn,  LatticeType* &amp;arg1Lat, LatticeType* &amp;arg2Lat, LatticeType* &amp;resLat) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordtype">bool</span> getLattices(<span class="keyword">const</span> <a class="code hl_class" href="classSgUnaryOp.html">SgUnaryOp</a> *sgn,  LatticeType* &amp;arg1Lat, LatticeType* &amp;arg2Lat, LatticeType* &amp;resLat) {</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    arg1Lat = getLattice(sgn-&gt;<a class="code hl_function" href="classSgUnaryOp.html#ac01421c963cae0c5ec84505f36270112">get_operand</a>());</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    resLat = getLattice(sgn);</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
@@ -143,8 +140,8 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  }</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <a class="code hl_class" href="classVariableStateTransfer.html">VariableStateTransfer</a>(<span class="keyword">const</span> <a class="code hl_class" href="classFunction.html">Function</a>&amp; func, <span class="keyword">const</span> <a class="code hl_class" href="classVirtualCFG_1_1DataflowNode.html">DataflowNode</a>&amp; n, <a class="code hl_class" href="classNodeState.html">NodeState</a>&amp; state, <span class="keyword">const</span> std::vector&lt;Lattice*&gt;&amp; dfInfo, <span class="keyword">const</span> <span class="keywordtype">int</span> &amp;debugLevel_)</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    : <a class="code hl_class" href="classIntraDFTransferVisitor.html">IntraDFTransferVisitor</a>(func, n, state, dfInfo), modified(false), debugLevel(debugLevel_), prodLat(dynamic_cast&lt;<a class="code hl_class" href="classFiniteVarsExprsProductLattice.html">FiniteVarsExprsProductLattice</a>*&gt;(*(dfInfo.begin())))</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  VariableStateTransfer(<span class="keyword">const</span> Function&amp; func, <span class="keyword">const</span> DataflowNode&amp; n, NodeState&amp; state, <span class="keyword">const</span> std::vector&lt;Lattice*&gt;&amp; dfInfo, <span class="keyword">const</span> <span class="keywordtype">int</span> &amp;debugLevel_)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    : IntraDFTransferVisitor(func, n, state, dfInfo), modified(false), debugLevel(debugLevel_), prodLat(dynamic_cast&lt;FiniteVarsExprsProductLattice*&gt;(*(dfInfo.begin())))</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  {</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="comment">//Dbg::dbg &lt;&lt; &quot;transfer A prodLat=&quot;&lt;&lt;prodLat&lt;&lt;&quot;=&quot;&lt;&lt;prodLat-&gt;str(&quot;    &quot;)&lt;&lt;&quot;\n&quot;;</span></div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="comment">// Make sure that all the lattices are initialized</span></div>
@@ -157,7 +154,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keywordtype">void</span> visit(<a class="code hl_class" href="classSgAssignOp.html">SgAssignOp</a> *sgn)</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  {</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    LatticeType *lhsLat, *rhsLat, *resLat;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_function" href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">getLattices</a>(sgn, lhsLat, rhsLat, resLat);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    getLattices(sgn, lhsLat, rhsLat, resLat);</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                </div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">if</span>(debugLevel&gt;=1) {</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>      <span class="keywordflow">if</span>(resLat) Dbg::dbg &lt;&lt; <span class="stringliteral">&quot;resLat=\n    &quot;</span>&lt;&lt;resLat-&gt;str(<span class="stringliteral">&quot;    &quot;</span>)&lt;&lt;<span class="stringliteral">&quot;\n&quot;</span>;</div>
@@ -225,7 +222,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
 <div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>  <span class="keywordtype">void</span> visit(<a class="code hl_class" href="classSgBinaryOp.html">SgBinaryOp</a> *sgn) {</div>
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    LatticeType *lhs, *rhs, *res;</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <a class="code hl_function" href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">getLattices</a>(sgn, lhs, rhs, res);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    getLattices(sgn, lhs, rhs, res);</div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keywordflow">if</span> (res) {</div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>      res-&gt;copy(lhs);</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>      res-&gt;meetUpdate(rhs);</div>
@@ -235,7 +232,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>  <span class="keywordtype">void</span> visit(<a class="code hl_class" href="classSgCompoundAssignOp.html">SgCompoundAssignOp</a> *sgn) {</div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    LatticeType *lhs, *rhs, *res;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <a class="code hl_function" href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">getLattices</a>(sgn, lhs, rhs, res);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    getLattices(sgn, lhs, rhs, res);</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordflow">if</span> (lhs)</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>      updateModified(lhs-&gt;meetUpdate(rhs));</div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="comment">// Liveness of the result implies liveness of LHS</span></div>
@@ -248,7 +245,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>  <span class="keywordtype">void</span> visit(<a class="code hl_class" href="classSgCommaOpExp.html">SgCommaOpExp</a> *sgn)</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>  {</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    LatticeType *lhsLat, *rhsLat, *resLat;</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <a class="code hl_function" href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">getLattices</a>(sgn, lhsLat, rhsLat, resLat);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    getLattices(sgn, lhsLat, rhsLat, resLat);</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                </div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordflow">if</span> (resLat) {</div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>      resLat-&gt;copy(rhsLat);</div>
@@ -287,14 +284,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    }</div>
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>  }</div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>};</div>
-</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aclassFiniteVarsExprsProductLattice_html"><div class="ttname"><a href="classFiniteVarsExprsProductLattice.html">FiniteVarsExprsProductLattice</a></div><div class="ttdef"><b>Definition</b> <a href="liveDeadVarAnalysis_8h_source.html#l00336">liveDeadVarAnalysis.h:337</a></div></div>
-<div class="ttc" id="aclassFunction_html"><div class="ttname"><a href="classFunction.html">Function</a></div><div class="ttdef"><b>Definition</b> <a href="CallGraphTraverse_8h_source.html#l00017">CallGraphTraverse.h:18</a></div></div>
-<div class="ttc" id="aclassIntraDFTransferVisitor_html"><div class="ttname"><a href="classIntraDFTransferVisitor.html">IntraDFTransferVisitor</a></div><div class="ttdoc">Apply an analysis A's transfer function at a particular AST node type.</div><div class="ttdef"><b>Definition</b> <a href="dataflow_8h_source.html#l00087">dataflow.h:88</a></div></div>
-<div class="ttc" id="aclassNodeState_html"><div class="ttname"><a href="classNodeState.html">NodeState</a></div><div class="ttdef"><b>Definition</b> <a href="nodeState_8h_source.html#l00092">nodeState.h:93</a></div></div>
 <div class="ttc" id="aclassSgAggregateInitializer_html"><div class="ttname"><a href="classSgAggregateInitializer.html">SgAggregateInitializer</a></div><div class="ttdef"><b>Definition</b> <a href="Cxx__Grammar_8h_source.html#l625965">Cxx_Grammar.h:625966</a></div></div>
 <div class="ttc" id="aclassSgAggregateInitializer_html_ad1072dd26daa6f15ba760c8dacb3fb0d"><div class="ttname"><a href="classSgAggregateInitializer.html#ad1072dd26daa6f15ba760c8dacb3fb0d">SgAggregateInitializer::get_initializers</a></div><div class="ttdeci">SgExprListExp * get_initializers() const</div><div class="ttdoc">Returns the rhs.</div></div>
 <div class="ttc" id="aclassSgAssignInitializer_html"><div class="ttname"><a href="classSgAssignInitializer.html">SgAssignInitializer</a></div><div class="ttdoc">This class represents the rhs of a variable declaration which includes an optional assignment (e....</div><div class="ttdef"><b>Definition</b> <a href="Cxx__Grammar_8h_source.html#l629488">Cxx_Grammar.h:629489</a></div></div>
@@ -317,15 +309,11 @@ $(document).ready(function() { init_codefold(0); });
 <div class="ttc" id="aclassSgScopeOp_html"><div class="ttname"><a href="classSgScopeOp.html">SgScopeOp</a></div><div class="ttdoc">This class was part of CC++ support from a long time ago.</div><div class="ttdef"><b>Definition</b> <a href="Cxx__Grammar_8h_source.html#l531054">Cxx_Grammar.h:531055</a></div></div>
 <div class="ttc" id="aclassSgUnaryOp_html"><div class="ttname"><a href="classSgUnaryOp.html">SgUnaryOp</a></div><div class="ttdoc">This class represents the notion of a unary operator. It is derived from a SgExpression because opera...</div><div class="ttdef"><b>Definition</b> <a href="Cxx__Grammar_8h_source.html#l485513">Cxx_Grammar.h:485514</a></div></div>
 <div class="ttc" id="aclassSgUnaryOp_html_ac01421c963cae0c5ec84505f36270112"><div class="ttname"><a href="classSgUnaryOp.html#ac01421c963cae0c5ec84505f36270112">SgUnaryOp::get_operand</a></div><div class="ttdeci">SgExpression * get_operand() const</div><div class="ttdoc">returns SgExpression pointer to the operand associated with this unary operator.</div></div>
-<div class="ttc" id="aclassVariableStateTransfer_html"><div class="ttname"><a href="classVariableStateTransfer.html">VariableStateTransfer</a></div><div class="ttdef"><b>Definition</b> <a href="VariableStateTransfer_8h_source.html#l00014">VariableStateTransfer.h:15</a></div></div>
-<div class="ttc" id="aclassVariableStateTransfer_html_a6ff59689ac7ddc206e8b99c35f3f2abe"><div class="ttname"><a href="classVariableStateTransfer.html#a6ff59689ac7ddc206e8b99c35f3f2abe">VariableStateTransfer::getLattices</a></div><div class="ttdeci">bool getLattices(const SgBinaryOp *sgn, LatticeType *&amp;arg1Lat, LatticeType *&amp;arg2Lat, LatticeType *&amp;resLat)</div><div class="ttdoc">create three lattices from a binary operation: lhs, rhs, and result lattices</div><div class="ttdef"><b>Definition</b> <a href="VariableStateTransfer_8h_source.html#l00032">VariableStateTransfer.h:32</a></div></div>
-<div class="ttc" id="aclassVirtualCFG_1_1DataflowNode_html"><div class="ttname"><a href="classVirtualCFG_1_1DataflowNode.html">VirtualCFG::DataflowNode</a></div><div class="ttdef"><b>Definition</b> <a href="DataflowCFG_8h_source.html#l00019">DataflowCFG.h:19</a></div></div>
-<div class="ttc" id="aclassvarID_html"><div class="ttname"><a href="classvarID.html">varID</a></div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l00062">variables.h:63</a></div></div>
 <div class="ttc" id="anamespaceRose_1_1Diagnostics_html_af73708983cca75ce5a3bb8f9928b6e2c"><div class="ttname"><a href="namespaceRose_1_1Diagnostics.html#af73708983cca75ce5a3bb8f9928b6e2c">Rose::Diagnostics::initialize</a></div><div class="ttdeci">ROSE_DLL_API void initialize()</div><div class="ttdoc">Initialize diagnostics-related global variables.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Nov 30 2026 18:19:43 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+Generated on Mon Dec 14 2026 12:46:55 for ROSE by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
 </small></address>
 </body>
 </html>
